@@ -25,4 +25,5 @@ h3. For a given Thing, get all Datastreams hiding everything but the iot.id and 
 http://smartaqnet.teco.edu/v1.0/Things('saqn:t:f081359')/Datastreams?$select=observedproperty,@iot.id&$expand=observedproperty($select=@iot.id)
 
 h3. Give count of active things of the past 24 hours
+
 http://smartaqnet.teco.edu/v1.0/Things?$filter=datastreams/Observations/phenomenontime%20gt%20now()%20sub%20duration%27P1d%27&$count=true
