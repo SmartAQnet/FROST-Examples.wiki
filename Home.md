@@ -2,7 +2,7 @@ h1. Useful FROST Queries
 
 h3. Get all Observations ordered by phenomenonTime in descending order with feature of interest location inlined:
 
-"http://smartaqnet.teco.edu/v1.0/Observations?$expand=featureofinterest&$count=true&$orderby=phenomenontime desc":http://smartaqnet.teco.edu/v1.0/Observations?$expand=featureofinterest&$count=true&$orderby=phenomenontime%20desc
+"http://smartaqnet.teco.edu/v1.0/Observations?$expand=featureofinterest&$count=true&$orderby=phenomenontime%20desc":http://smartaqnet.teco.edu/v1.0/Observations?$expand=featureofinterest&$count=true&$orderby=phenomenontime%20desc
 
 
 h3. Get the Thing whose name ends with the substring "14341128)" _(note the bracket at the end of the substring!)_
