@@ -17,7 +17,7 @@ h3. Get all Datastreams whose names end with the substring "14341128)" _(note th
 
 h3. Get all Datastreams whose names start with "PM10 Datastream of Crowdsensing Node (SDS011," and hide everything but name and phenomenontime
 
-"http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=startswith(name,'PM10 Datastream of Crowdsensing Node (SDS011,')&$select=name,phenomenontime":http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=startswith(name,%27PM10%20Datastream%20of%20Crowdsensing%20Node%20(SDS011,%27)&$select=name,phenomenontime
+"http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=startswith(name,'PM10%20Datastream%20of%20Crowdsensing%20Node%20(SDS011,')&$select=name,phenomenontime":http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=startswith(name,%27PM10%20Datastream%20of%20Crowdsensing%20Node%20(SDS011,%27)&$select=name,phenomenontime
 
 
 h3. For a given Thing, get all Datastreams hiding everything but the iot.id and the ObservedProperty; also expand the Observedproperty inline and show only the iot.id
