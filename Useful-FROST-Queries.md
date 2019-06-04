@@ -35,3 +35,8 @@ http://smartaqnet.teco.edu/v1.0/Things('saqn:t:f081359')/Datastreams?$select=obs
 ### Give count of active things of the past 24 hours
 
 http://smartaqnet.teco.edu/v1.0/Things?$filter=datastreams/Observations/phenomenontime%20gt%20now()%20sub%20duration%27P1d%27&$count=true
+
+### For the given datastream, get all observations within the specified time interval sorted by phenomenontime, displaying only result and phenomenontime and the total count
+
+http://api.smartaq.net/v1.0/Datastreams('saqn:ds:6a233eb')/Observations?$orderby=phenomenontime%20asc&$select=phenomenontime,result&$filter=phenomenontime%20ge%202019-04-04T11:29:38.000Z%20and%20phenomenontime%20le%202019-04-05T11:29:28.000Z&$count=True
+
