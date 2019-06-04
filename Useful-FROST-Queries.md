@@ -40,3 +40,6 @@ http://smartaqnet.teco.edu/v1.0/Things?$filter=datastreams/Observations/phenomen
 
 http://api.smartaq.net/v1.0/Datastreams('saqn:ds:6a233eb')/Observations?$orderby=phenomenontime%20asc&$select=phenomenontime,result&$filter=phenomenontime%20ge%202019-04-04T11:29:38.000Z%20and%20phenomenontime%20le%202019-04-05T11:29:28.000Z&$count=True
 
+### For all Datastreams within the last hour (weird "not in" query plus need check if one observation earlier than the year 2100 to see if the datastream is not empty), which measure PM10, return 1 observation
+
+http://api.smartaq.net/v1.0/Datastreams?$filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27P1D%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27%20and%20Observations/resultTime%20lt%202100-01-01T12:00:00.000Z&$expand=Observations($top=1)&$top=999999
