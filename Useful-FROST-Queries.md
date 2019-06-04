@@ -15,12 +15,12 @@ http://smartaqnet.teco.edu/v1.0/Observations?$expand=featureofinterest&$count=tr
 
 ### Get the Thing whose name ends with the substring "14341128)" _(note the bracket at the end of the substring!)_
 
-http://smartaqnet.teco.edu/v1.0/Things?$filter=endswith(name,%2714341128)%27)%20
+http://smartaqnet.teco.edu/v1.0/Things?$filter=endswith(name,%2714341128)%27)
 
 
 ### Get all Datastreams whose names end with the substring "14341128)" _(note the bracket at the end of the substring!)_
 
-http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=endswith(name,%2714341128)%27)%20
+http://smartaqnet.teco.edu/v1.0/Datastreams?$filter=endswith(name,%2714341128)%27)
 
 
 ### Get all Datastreams whose names start with "PM10 Datastream of Crowdsensing Node (SDS011," and hide everything but name and phenomenontime
