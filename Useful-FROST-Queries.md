@@ -43,3 +43,7 @@ http://api.smartaq.net/v1.0/Datastreams('saqn:ds:6a233eb')/Observations?$orderby
 ### For all Datastreams within the last hour (weird "not in" query plus need check if one observation earlier than the year 2100 to see if the datastream is not empty), which measure PM10, return 1 observation
 
 http://api.smartaq.net/v1.0/Datastreams?$filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27P1D%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27%20and%20Observations/resultTime%20lt%202100-01-01T12:00:00.000Z&$expand=Observations($top=1)&$top=999999
+
+
+### All observations within the first 10 seconds of each hour
+https://api.smartaq.net/v1.0/Observations?$top=10&$skip=30&$filter=%28%28second%28resultTime%29+add+%2860+mul+minute%28resultTime%29%29%29+lt+10%29
