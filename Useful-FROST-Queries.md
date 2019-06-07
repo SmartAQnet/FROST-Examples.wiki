@@ -48,3 +48,12 @@ https://api.smartaq.net/v1.0/Observations?$top=10&$skip=30&$filter=%28%28second%
 ### For all Datastreams within the last hour, which measure PM10, return 1 observation with feature of interest expanded
 
 http://api.smartaq.net/v1.0/Datastreams?$filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27P1D%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27&$expand=Observations($top=1;$expand=FeatureOfInterest)&$top=999999
+
+
+***
+
+### Schnelle query: ohne andvergleich
+http://api.smartaq.net/v1.0/Datastreams?%24filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27PT1m%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27&%24expand=Observations($filter=phenomenonTime%20gt%20now()%20sub%20duration%27PT1m%27;$top=1;%24expand=FeatureOfInterest)
+
+### langsame query: mit and vergleich
+http://api.smartaq.net/v1.0/Datastreams?%24filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27PT1m%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27&%24expand=Observations($filter=phenomenonTime%20gt%20now()%20sub%20duration%27PT1m%27%20and%20phenomenonTime%20lt%20now();$top=1;%24expand=FeatureOfInterest)
