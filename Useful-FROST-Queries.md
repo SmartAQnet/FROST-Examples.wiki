@@ -57,3 +57,9 @@ http://api.smartaq.net/v1.0/Datastreams?%24filter=not%20PhenomenonTime%20lt%20no
 
 ### langsame query: mit and vergleich
 http://api.smartaq.net/v1.0/Datastreams?%24filter=not%20PhenomenonTime%20lt%20now()%20sub%20duration%27PT1m%27%20and%20ObservedProperty/@iot.id%20eq%20%27saqn:op:mcpm10%27&%24expand=Observations($filter=phenomenonTime%20gt%20now()%20sub%20duration%27PT1m%27%20and%20phenomenonTime%20lt%20now();$top=1;%24expand=FeatureOfInterest)
+
+***
+
+Brutal langsame query! 
+
+https://api.smartaq.net/v1.0/ObservedProperties('saqn%3Aop%3Amcpm2p5')/Datastreams?$expand=Observations($top=1;$orderby=phenomenonTime%20desc),Observations/FeatureOfInterest
